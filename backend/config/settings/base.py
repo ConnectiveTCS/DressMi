@@ -20,6 +20,7 @@ THIRD_PARTY_APPS = [
     'rest_framework',
     'rest_framework_simplejwt',
     'drf_spectacular',
+    'corsheaders',
     'storages',
     'django_celery_beat',
 ]
@@ -37,6 +38,7 @@ INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'corsheaders.middleware.CorsMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -149,6 +151,18 @@ AWS_S3_FILE_OVERWRITE = False
 AWS_DEFAULT_ACL = None  # Private by default
 AWS_QUERYSTRING_AUTH = True  # Use presigned URLs
 AWS_QUERYSTRING_EXPIRE = 3600  # 1-hour presigned URL expiry
+
+CORS_ALLOW_HEADERS = [
+    'accept',
+    'accept-encoding',
+    'authorization',
+    'content-type',
+    'dnt',
+    'origin',
+    'user-agent',
+    'x-csrftoken',
+    'x-requested-with',
+]
 
 # Fashn.ai
 FASHN_API_KEY = config('FASHN_API_KEY', default='')
