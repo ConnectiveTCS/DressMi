@@ -53,6 +53,8 @@ cp ../backend/.env.example ../backend/.env
 docker compose up --build
 ```
 
+If Docker Desktop cannot reach Docker Hub in your environment, set `PYTHON_BASE_IMAGE` to a locally available mirror or preloaded image before running Compose.
+
 Services started:
 
 - **api** — Django/Gunicorn on port 8000 (behind Nginx on port 80)
